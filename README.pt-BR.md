@@ -8,7 +8,7 @@ Mostrador para Zepp OS que traz as marés de **Salvador, Bahia**, de relance: pr
 
 > As imagens desta página foram geradas a partir do código e das imagens reais. Clima, passos, calorias e bateria são valores de exemplo.
 
-**Conteúdo:** [O que mostra](#o-que-mostra) · [Como ler a maré](#como-ler-a-maré) · [Coeficiente](#o-que-é-o-coeficiente-de-maré) · [Fontes](#de-onde-vêm-os-dados) · [Instalar](#instalar-no-relógio) · [Adaptar](#faça-a-sua-versão-outra-cidade-idioma-ou-fundo) · [Como funciona](#como-funciona) · [Problemas](#problemas-comuns)
+**Conteúdo:** [O que mostra](#o-que-mostra) · [Como ler a maré](#como-ler-a-maré) · [Coeficiente](#o-que-é-o-coeficiente-de-maré) · [Fontes](#de-onde-vêm-os-dados) · [Instalar](#instalar-no-relógio) · [Adaptar](#faça-a-sua-versão-outra-cidade-idioma-ou-fundo) · [Visuais alternativos](#visuais-alternativos-série-âmbar) · [Como funciona](#como-funciona) · [Problemas](#problemas-comuns)
 
 ## O que mostra
 
@@ -180,6 +180,34 @@ O `tools/build_assets.py` redesenha todas as imagens. Edite as cores no começo 
 pip install pillow numpy scipy fonttools pycairo
 python tools/build_assets.py
 ```
+
+## Visuais alternativos: série âmbar
+
+Há mais três mostradores em [`alternatives/`](alternatives/). Usam a mesma tábua de marés e acrescentam uma **faixa com 7 coeficientes** (hoje e os seis dias seguintes), a **última maré, a próxima e as seguintes** com horário e altura, a **altura estimada agora** e o **nascer e pôr do sol**. Cada pasta é um projeto Zepp OS completo, com o seu `install.bat`.
+
+| Pasta | Visual | Como mostra enchendo / vazando |
+|---|---|---|
+| [`alternatives/amber`](alternatives/amber) | Todo âmbar | A barra é uma rampa: sobe para a direita quando a maré enche e desce quando vaza |
+| [`alternatives/amber-colors`](alternatives/amber-colors) | Âmbar com cores | A mesma rampa, azul enchendo e laranja vazando |
+| [`alternatives/amber-curve`](alternatives/amber-curve) | Âmbar com curva | Curva de 25 horas que começa na última maré, com um marcador do agora |
+
+**Âmbar** (enchendo, vazando, tela em descanso):
+
+![Mostrador âmbar](docs/images/alt-amber.png)
+
+**Âmbar com cores:**
+
+![Mostrador âmbar com cores](docs/images/alt-amber-colors.png)
+
+**Âmbar com curva:**
+
+![Mostrador âmbar com curva](docs/images/alt-amber-curve.png)
+
+Para instalar, abra a pasta e execute o `install.bat`; depois escaneie o QR code como na seção de instalação. Vale saber:
+
+- As imagens e o `utils/layout.js` desses três mostradores já vêm prontos; as ferramentas em `tools/` só refazem o mostrador principal. A tábua em `utils/data.js` tem o mesmo formato do principal, então dá para copiar a sua por cima.
+- O mostrador com curva desenha cerca de 190 imagens na tela, contra cerca de 75 dos outros dois; é o mais pesado dos três.
+- A altura "agora" é uma interpolação por cosseno entre duas marés, ou seja, uma estimativa. Não use para navegação.
 
 ## Como funciona
 

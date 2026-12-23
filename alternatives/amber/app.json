@@ -1,0 +1,65 @@
+{
+  "configVersion": "v2",
+  "app": {
+    "appId": 1098475,
+    "appName": "Mare Ambar",
+    "appType": "watchface",
+    "version": {
+      "code": 1,
+      "name": "1.0.0"
+    },
+    "vender": "daniel",
+    "description": "Mares de Salvador, coeficiente, passos, calorias e bateria",
+    "icon": "images/preview.png",
+    "cover": [
+      "images/preview.png"
+    ]
+  },
+  "permissions": [
+    "data:user.hd.step",
+    "data:user.hd.calorie"
+  ],
+  "runtime": {
+    "apiVersion": {
+      "compatible": "3.0.0",
+      "target": "4.2.0",
+      "minVersion": "3.0.0"
+    }
+  },
+  "targets": {
+    "trex3pro48": {
+      "module": {
+        "watchface": {
+          "path": "watchface/index",
+          "main": 1,
+          "editable": 0,
+          "lockscreen": 1,
+          "hightCost": 0
+        }
+      },
+      "platforms": [
+        {
+          "name": "Rocky",
+          "deviceSource": 10551552
+        },
+        {
+          "name": "RockyWN",
+          "deviceSource": 10551553
+        },
+        {
+          "name": "RockyW",
+          "deviceSource": 10551555
+        }
+      ],
+      "designWidth": 480
+    }
+  },
+  "i18n": {
+    "en-US": {
+      "appName": "Mare Ambar",
+      "name": "Mare Ambar"
+    }
+  },
+  "defaultLanguage": "en-US",
+  "debug": false
+}

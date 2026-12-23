@@ -8,7 +8,7 @@ A Zepp OS watch face that shows the tides of **Salvador, Bahia, Brazil** at a gl
 
 > The pictures in this page are renders made from the real code and images. Weather, steps, calories and battery show sample values.
 
-**Contents:** [What it shows](#what-it-shows) · [Reading the tide](#reading-the-tide) · [Tidal coefficient](#what-is-the-tidal-coefficient) · [Data sources](#where-the-data-comes-from) · [Install](#install-it-on-your-watch) · [Make it yours](#make-it-yours-other-city-language-background) · [How it works](#how-it-works) · [Problems](#troubleshooting)
+**Contents:** [What it shows](#what-it-shows) · [Reading the tide](#reading-the-tide) · [Tidal coefficient](#what-is-the-tidal-coefficient) · [Data sources](#where-the-data-comes-from) · [Install](#install-it-on-your-watch) · [Make it yours](#make-it-yours-other-city-language-background) · [Alternative faces](#alternative-faces-amber-series) · [How it works](#how-it-works) · [Problems](#troubleshooting)
 
 ## What it shows
 
@@ -182,6 +182,35 @@ The numbers come from the [official device list](https://docs.zepp.com/docs/refe
 pip install pillow numpy scipy fonttools pycairo
 python tools/build_assets.py --lang en
 ```
+
+## Alternative faces: amber series
+
+Three more faces live in [`alternatives/`](alternatives/). They use the same tide table and add a **7-day coefficient strip** (today plus the next six days), the **last, next and following tides** with times and heights, the estimated **height right now**, and **sunrise / sunset**. Each folder is a complete Zepp OS project with its own `install.bat`.
+
+| Folder | Look | How it shows rising / falling |
+|---|---|---|
+| [`alternatives/amber`](alternatives/amber) | All amber | The bar is a ramp: it climbs to the right while the tide rises and descends while it falls |
+| [`alternatives/amber-colors`](alternatives/amber-colors) | Amber with colour | Same ramp, in blue while rising and orange while falling |
+| [`alternatives/amber-curve`](alternatives/amber-curve) | Amber with a curve | A 25-hour tide curve that starts at the last tide, with a marker for now |
+
+**Amber** (rising, falling, always-on):
+
+![Amber face](docs/images/alt-amber.png)
+
+**Amber colors:**
+
+![Amber colors face](docs/images/alt-amber-colors.png)
+
+**Amber curve:**
+
+![Amber curve face](docs/images/alt-amber-curve.png)
+
+To install one, open its folder and run `install.bat`, then scan the QR code as described in [Install](#install-it-on-your-watch). Things to know:
+
+- Labels are in Portuguese (ÚLTIMA = last, PRÓXIMA = next, DEPOIS = after, ENCHENDO = rising, VAZANDO = falling, HOJE = today).
+- The images and `utils/layout.js` of these three faces are pre-generated; the tools in `tools/` only rebuild the main face. The tide table in `utils/data.js` has the same format as the main face, so you can copy yours over it.
+- The curve face draws about 190 images on screen against about 75 for the other two, so it is the heaviest of the three.
+- The height "now" is a cosine interpolation between two tides, an estimate. Do not use it for navigation.
 
 ## How it works
 
